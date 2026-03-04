@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────────────────────
+# Multi-Modal RAG System — Python Dependencies
+# Install with: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────
+
+# ── Document Parsing ─────────────────────────────────────────────
+PyMuPDF>=1.23.0             # PDF parsing, text + image extraction (fitz)
+pdfplumber>=0.10.0          # Table extraction from PDFs
+Pillow>=10.0.0              # Image processing (PIL)
+pytesseract>=0.3.10         # Python wrapper for Tesseract OCR
+
+# ── Embeddings & ML Models ───────────────────────────────────────
+sentence-transformers>=2.6.0  # all-MiniLM-L6-v2 (embeddings) + cross-encoder (reranker)
+torch>=2.0.0                  # Backend for sentence-transformers
+
+# ── Vector Database ──────────────────────────────────────────────
+chromadb>=0.4.0             # Persistent local vector store
+
+# ── Keyword Search ───────────────────────────────────────────────
+rank_bm25>=0.2.2            # BM25 keyword retrieval
+
+# ── HTTP & API ───────────────────────────────────────────────────
+requests>=2.31.0            # HTTP calls to Groq / Mistral APIs
+
+# ── Data Models & Validation ─────────────────────────────────────
+pydantic>=2.0.0             # Typed data models / schemas
+
+# ── Configuration ────────────────────────────────────────────────
+python-dotenv>=1.0.0        # Load .env environment variables
+# ── Web UI ───────────────────────────────────────────────────────
+streamlit>=1.28.0           # Interactive web interface for RAG system
+# ─────────────────────────────────────────────────────────────────
+# System requirements (install separately — NOT via pip):
+#
+#   Tesseract OCR:
+#     Ubuntu/Debian:  sudo apt-get install tesseract-ocr
+#     macOS:          brew install tesseract
+#     Windows:        https://github.com/UB-Mannheim/tesseract/wiki
+# ─────────────────────────────────────────────────────────────────

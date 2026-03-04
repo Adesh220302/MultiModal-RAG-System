@@ -1,0 +1,510 @@
+2026-03-04 14:56:52 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 14:56:52 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 14:56:52 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 14:56:54 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (0 existing records)
+2026-03-04 14:56:54 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 14:57:01 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 14:57:01 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 14:57:06 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 14:57:06 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 14:57:06 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 14:57:06 | WARNING  | retrieval.hybrid_retriever | No chunks found in ChromaDB. BM25 index will be empty.
+2026-03-04 14:57:06 | INFO     | services.query_service | QueryService ready.
+2026-03-04 14:58:09 | INFO     | services.query_service | Starting ingestion: Adesh_Kamble_Conversational_AI_Analyst.pdf → id='data\uploads\Adesh_Kamble'
+2026-03-04 14:58:09 | INFO     | rag.rag_pipeline | === INGESTION START: Adesh_Kamble_Conversational_AI_Analyst.pdf (id=data\uploads\Adesh_Kamble) ===
+2026-03-04 14:58:09 | INFO     | ingestion.pdf_loader | Loading PDF: Adesh_Kamble_Conversational_AI_Analyst.pdf  (doc_id=data\uploads\Adesh_Kamble)
+2026-03-04 14:58:09 | INFO     | ingestion.pdf_loader | Total pages: 2
+2026-03-04 14:58:09 | INFO     | ingestion.pdf_loader | Extraction complete | text=2 | tables=0 | images=0
+2026-03-04 14:58:09 | INFO     | rag.rag_pipeline | Text chunks: 10
+2026-03-04 14:58:09 | INFO     | rag.rag_pipeline | Table chunks: 0
+2026-03-04 14:58:09 | INFO     | rag.rag_pipeline | Image/Chart chunks: 0
+2026-03-04 14:58:09 | INFO     | rag.rag_pipeline | Generating embeddings for 10 chunks...
+2026-03-04 14:58:10 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='data\uploads\Adesh_Kamble'.
+2026-03-04 14:58:10 | INFO     | vectorstore.chroma_store | Inserted/updated 10 chunks in ChromaDB.
+2026-03-04 14:58:10 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 14:58:10 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 14:58:10 | INFO     | rag.rag_pipeline | === INGESTION COMPLETE: {'total': 10, 'text': 10, 'table': 0, 'image': 0, 'document_id': 'data\\uploads\\Adesh_Kamble'} ===
+2026-03-04 14:58:34 | INFO     | services.query_service | Processing question: 'how many years of experience adesh have in dataviv technology ?'
+2026-03-04 14:58:34 | INFO     | rag.rag_pipeline | === QUERY: 'how many years of experience adesh have in dataviv technology ?' ===
+2026-03-04 14:58:34 | INFO     | retrieval.hybrid_retriever | Hybrid retrieval for query: 'how many years of experience adesh have in dataviv technology ?'
+2026-03-04 14:58:34 | INFO     | retrieval.hybrid_retriever | Retrieved 10 vector + 8 keyword → 10 fused results
+2026-03-04 14:58:34 | INFO     | retrieval.reranker | Reranking complete: 10 → top 5 selected. Top score: -3.7265
+2026-03-04 14:58:35 | ERROR    | services.llm_service | LLM call failed: 400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions (attempt 1/3)
+2026-03-04 14:58:38 | ERROR    | services.llm_service | LLM call failed: 400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions (attempt 2/3)
+2026-03-04 14:58:41 | ERROR    | services.llm_service | LLM call failed: 400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions (attempt 3/3)
+2026-03-04 14:58:41 | INFO     | rag.rag_pipeline | Query answered in 6.86s | Answer length: 70 chars
+2026-03-04 14:58:41 | INFO     | rag.rag_pipeline | METRICS: {'query': 'how many years of experience adesh have in dataviv technology ?', 'retrieval_count': 10, 'rerank_count': 5, 'latency_seconds': 6.855, 'answer_generated': True, 'cited_pages': [1, 1, 1, 1, 1]}
+2026-03-04 15:01:38 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 15:01:38 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 15:01:38 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 15:01:39 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 15:01:39 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 15:01:44 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 15:01:44 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 15:01:48 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 15:01:48 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 15:01:48 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:01:48 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:01:48 | INFO     | services.query_service | QueryService ready.
+2026-03-04 15:01:59 | INFO     | services.query_service | Starting ingestion: Adesh_Kamble_Conversational_AI_Analyst.pdf → id='data\uploads\Adesh_Kamble'
+2026-03-04 15:01:59 | INFO     | rag.rag_pipeline | === INGESTION START: Adesh_Kamble_Conversational_AI_Analyst.pdf (id=data\uploads\Adesh_Kamble) ===
+2026-03-04 15:01:59 | INFO     | ingestion.pdf_loader | Loading PDF: Adesh_Kamble_Conversational_AI_Analyst.pdf  (doc_id=data\uploads\Adesh_Kamble)
+2026-03-04 15:01:59 | INFO     | ingestion.pdf_loader | Total pages: 2
+2026-03-04 15:02:00 | INFO     | ingestion.pdf_loader | Extraction complete | text=2 | tables=0 | images=0
+2026-03-04 15:02:00 | INFO     | rag.rag_pipeline | Text chunks: 10
+2026-03-04 15:02:00 | INFO     | rag.rag_pipeline | Table chunks: 0
+2026-03-04 15:02:00 | INFO     | rag.rag_pipeline | Image/Chart chunks: 0
+2026-03-04 15:02:00 | INFO     | rag.rag_pipeline | Generating embeddings for 10 chunks...
+2026-03-04 15:02:00 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='data\uploads\Adesh_Kamble'.
+2026-03-04 15:02:00 | INFO     | vectorstore.chroma_store | Inserted/updated 10 chunks in ChromaDB.
+2026-03-04 15:02:00 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:02:00 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:02:00 | INFO     | rag.rag_pipeline | === INGESTION COMPLETE: {'total': 10, 'text': 10, 'table': 0, 'image': 0, 'document_id': 'data\\uploads\\Adesh_Kamble'} ===
+2026-03-04 15:02:06 | INFO     | services.query_service | Processing question: 'how many years of experience adesh have in dataviv technology ?'
+2026-03-04 15:02:06 | INFO     | rag.rag_pipeline | === QUERY: 'how many years of experience adesh have in dataviv technology ?' ===
+2026-03-04 15:02:06 | INFO     | retrieval.hybrid_retriever | Hybrid retrieval for query: 'how many years of experience adesh have in dataviv technology ?'
+2026-03-04 15:02:06 | INFO     | retrieval.hybrid_retriever | Retrieved 10 vector + 8 keyword → 10 fused results
+2026-03-04 15:02:06 | INFO     | retrieval.reranker | Reranking complete: 10 → top 5 selected. Top score: -3.7265
+2026-03-04 15:02:07 | ERROR    | services.llm_service | LLM HTTP error 400: {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}} (attempt 1/3)
+2026-03-04 15:02:09 | ERROR    | services.llm_service | LLM HTTP error 400: {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}} (attempt 2/3)
+2026-03-04 15:02:12 | ERROR    | services.llm_service | LLM HTTP error 400: {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}} (attempt 3/3)
+2026-03-04 15:02:12 | INFO     | rag.rag_pipeline | Query answered in 6.61s | Answer length: 70 chars
+2026-03-04 15:02:12 | INFO     | rag.rag_pipeline | METRICS: {'query': 'how many years of experience adesh have in dataviv technology ?', 'retrieval_count': 10, 'rerank_count': 5, 'latency_seconds': 6.613, 'answer_generated': True, 'cited_pages': [1, 1, 1, 1, 1]}
+2026-03-04 15:03:25 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 15:03:25 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 15:03:25 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 15:03:25 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 15:03:25 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 15:03:32 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 15:03:32 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 15:03:36 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 15:03:36 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 15:03:36 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:03:36 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:03:36 | INFO     | services.query_service | QueryService ready.
+2026-03-04 15:03:44 | INFO     | services.query_service | Starting ingestion: Adesh_Kamble_Conversational_AI_Analyst.pdf → id='data\uploads\Adesh_Kamble'
+2026-03-04 15:03:44 | INFO     | rag.rag_pipeline | === INGESTION START: Adesh_Kamble_Conversational_AI_Analyst.pdf (id=data\uploads\Adesh_Kamble) ===
+2026-03-04 15:03:44 | INFO     | ingestion.pdf_loader | Loading PDF: Adesh_Kamble_Conversational_AI_Analyst.pdf  (doc_id=data\uploads\Adesh_Kamble)
+2026-03-04 15:03:44 | INFO     | ingestion.pdf_loader | Total pages: 2
+2026-03-04 15:03:45 | INFO     | ingestion.pdf_loader | Extraction complete | text=2 | tables=0 | images=0
+2026-03-04 15:03:45 | INFO     | rag.rag_pipeline | Text chunks: 10
+2026-03-04 15:03:45 | INFO     | rag.rag_pipeline | Table chunks: 0
+2026-03-04 15:03:45 | INFO     | rag.rag_pipeline | Image/Chart chunks: 0
+2026-03-04 15:03:45 | INFO     | rag.rag_pipeline | Generating embeddings for 10 chunks...
+2026-03-04 15:03:45 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='data\uploads\Adesh_Kamble'.
+2026-03-04 15:03:45 | INFO     | vectorstore.chroma_store | Inserted/updated 10 chunks in ChromaDB.
+2026-03-04 15:03:45 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:03:45 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:03:45 | INFO     | rag.rag_pipeline | === INGESTION COMPLETE: {'total': 10, 'text': 10, 'table': 0, 'image': 0, 'document_id': 'data\\uploads\\Adesh_Kamble'} ===
+2026-03-04 15:03:49 | INFO     | services.query_service | Processing question: 'how many years of experience adesh have in dataviv technology ?'
+2026-03-04 15:03:49 | INFO     | rag.rag_pipeline | === QUERY: 'how many years of experience adesh have in dataviv technology ?' ===
+2026-03-04 15:03:49 | INFO     | retrieval.hybrid_retriever | Hybrid retrieval for query: 'how many years of experience adesh have in dataviv technology ?'
+2026-03-04 15:03:49 | INFO     | retrieval.hybrid_retriever | Retrieved 10 vector + 8 keyword → 10 fused results
+2026-03-04 15:03:49 | INFO     | retrieval.reranker | Reranking complete: 10 → top 5 selected. Top score: -3.7265
+2026-03-04 15:03:50 | INFO     | rag.rag_pipeline | Query answered in 1.48s | Answer length: 53 chars
+2026-03-04 15:03:50 | INFO     | rag.rag_pipeline | METRICS: {'query': 'how many years of experience adesh have in dataviv technology ?', 'retrieval_count': 10, 'rerank_count': 5, 'latency_seconds': 1.48, 'answer_generated': True, 'cited_pages': [1, 1, 1, 1, 1]}
+2026-03-04 15:05:11 | INFO     | services.query_service | Processing question: 'whick technical skills have adesh kamble ?'
+2026-03-04 15:05:11 | INFO     | rag.rag_pipeline | === QUERY: 'whick technical skills have adesh kamble ?' ===
+2026-03-04 15:05:11 | INFO     | retrieval.hybrid_retriever | Hybrid retrieval for query: 'whick technical skills have adesh kamble ?'
+2026-03-04 15:05:11 | INFO     | retrieval.hybrid_retriever | Retrieved 10 vector + 2 keyword → 10 fused results
+2026-03-04 15:05:11 | INFO     | retrieval.reranker | Reranking complete: 10 → top 5 selected. Top score: 0.4548
+2026-03-04 15:05:12 | INFO     | rag.rag_pipeline | Query answered in 1.48s | Answer length: 319 chars
+2026-03-04 15:05:12 | INFO     | rag.rag_pipeline | METRICS: {'query': 'whick technical skills have adesh kamble ?', 'retrieval_count': 10, 'rerank_count': 5, 'latency_seconds': 1.481, 'answer_generated': True, 'cited_pages': [1, 1, 2, 1, 1]}
+2026-03-04 15:11:35 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 15:11:35 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 15:11:35 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 15:11:35 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 15:11:35 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 15:11:41 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 15:11:41 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 15:11:45 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 15:11:45 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 15:11:45 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:11:45 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:11:45 | INFO     | services.query_service | QueryService ready.
+2026-03-04 15:12:12 | INFO     | services.query_service | Starting ingestion: Annual-Report-FY-2023-24.pdf → id='big_report'
+2026-03-04 15:12:12 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-2023-24.pdf (id=big_report) ===
+2026-03-04 15:12:12 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-2023-24.pdf  (doc_id=big_report)
+2026-03-04 15:12:12 | INFO     | ingestion.pdf_loader | Total pages: 170
+2026-03-04 15:12:20 | WARNING  | ingestion.ocr_service | OCR failed for page 32: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:21 | WARNING  | ingestion.ocr_service | OCR failed for page 33: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:22 | WARNING  | ingestion.ocr_service | OCR failed for page 34: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:23 | WARNING  | ingestion.ocr_service | OCR failed for page 35: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:24 | WARNING  | ingestion.ocr_service | OCR failed for page 36: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:25 | WARNING  | ingestion.ocr_service | OCR failed for page 37: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:25 | WARNING  | ingestion.ocr_service | OCR failed for page 38: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:26 | WARNING  | ingestion.ocr_service | OCR failed for page 39: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:27 | WARNING  | ingestion.ocr_service | OCR failed for page 40: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:31 | WARNING  | ingestion.ocr_service | OCR failed for page 41: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:32 | WARNING  | ingestion.ocr_service | OCR failed for page 42: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:33 | WARNING  | ingestion.ocr_service | OCR failed for page 43: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:34 | WARNING  | ingestion.ocr_service | OCR failed for page 44: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:34 | WARNING  | ingestion.ocr_service | OCR failed for page 45: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:35 | WARNING  | ingestion.ocr_service | OCR failed for page 46: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:36 | WARNING  | ingestion.ocr_service | OCR failed for page 47: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:37 | WARNING  | ingestion.ocr_service | OCR failed for page 48: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:38 | WARNING  | ingestion.ocr_service | OCR failed for page 49: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:38 | WARNING  | ingestion.ocr_service | OCR failed for page 50: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:39 | WARNING  | ingestion.ocr_service | OCR failed for page 51: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:40 | WARNING  | ingestion.ocr_service | OCR failed for page 52: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:41 | WARNING  | ingestion.ocr_service | OCR failed for page 53: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:42 | WARNING  | ingestion.ocr_service | OCR failed for page 54: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:43 | WARNING  | ingestion.ocr_service | OCR failed for page 55: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:43 | WARNING  | ingestion.ocr_service | OCR failed for page 56: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:44 | WARNING  | ingestion.ocr_service | OCR failed for page 57: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:45 | WARNING  | ingestion.ocr_service | OCR failed for page 58: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:46 | WARNING  | ingestion.ocr_service | OCR failed for page 59: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:47 | WARNING  | ingestion.ocr_service | OCR failed for page 60: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:48 | WARNING  | ingestion.ocr_service | OCR failed for page 61: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:48 | WARNING  | ingestion.ocr_service | OCR failed for page 62: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:49 | WARNING  | ingestion.ocr_service | OCR failed for page 63: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:50 | WARNING  | ingestion.ocr_service | OCR failed for page 64: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:51 | WARNING  | ingestion.ocr_service | OCR failed for page 65: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:52 | WARNING  | ingestion.ocr_service | OCR failed for page 66: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:53 | WARNING  | ingestion.ocr_service | OCR failed for page 67: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:54 | WARNING  | ingestion.ocr_service | OCR failed for page 68: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:55 | WARNING  | ingestion.ocr_service | OCR failed for page 69: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:56 | WARNING  | ingestion.ocr_service | OCR failed for page 70: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:56 | WARNING  | ingestion.ocr_service | OCR failed for page 71: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:57 | WARNING  | ingestion.ocr_service | OCR failed for page 72: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:58 | WARNING  | ingestion.ocr_service | OCR failed for page 73: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:12:59 | WARNING  | ingestion.ocr_service | OCR failed for page 74: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:00 | WARNING  | ingestion.ocr_service | OCR failed for page 75: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:01 | WARNING  | ingestion.ocr_service | OCR failed for page 76: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:02 | WARNING  | ingestion.ocr_service | OCR failed for page 77: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:03 | WARNING  | ingestion.ocr_service | OCR failed for page 78: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:03 | WARNING  | ingestion.ocr_service | OCR failed for page 79: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:04 | WARNING  | ingestion.ocr_service | OCR failed for page 80: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:05 | WARNING  | ingestion.ocr_service | OCR failed for page 81: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:06 | WARNING  | ingestion.ocr_service | OCR failed for page 82: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:07 | WARNING  | ingestion.ocr_service | OCR failed for page 83: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:07 | WARNING  | ingestion.ocr_service | OCR failed for page 84: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:08 | WARNING  | ingestion.ocr_service | OCR failed for page 85: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:09 | WARNING  | ingestion.ocr_service | OCR failed for page 86: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:10 | WARNING  | ingestion.ocr_service | OCR failed for page 87: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:11 | WARNING  | ingestion.ocr_service | OCR failed for page 88: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:12 | WARNING  | ingestion.ocr_service | OCR failed for page 89: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:12 | WARNING  | ingestion.ocr_service | OCR failed for page 90: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:13 | WARNING  | ingestion.ocr_service | OCR failed for page 91: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:14 | WARNING  | ingestion.ocr_service | OCR failed for page 92: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:15 | WARNING  | ingestion.ocr_service | OCR failed for page 93: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:16 | WARNING  | ingestion.ocr_service | OCR failed for page 94: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:17 | WARNING  | ingestion.ocr_service | OCR failed for page 95: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:18 | WARNING  | ingestion.ocr_service | OCR failed for page 96: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:19 | WARNING  | ingestion.ocr_service | OCR failed for page 97: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:20 | WARNING  | ingestion.ocr_service | OCR failed for page 98: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:21 | WARNING  | ingestion.ocr_service | OCR failed for page 99: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:22 | WARNING  | ingestion.ocr_service | OCR failed for page 100: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:23 | WARNING  | ingestion.ocr_service | OCR failed for page 101: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:25 | WARNING  | ingestion.ocr_service | OCR failed for page 102: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:26 | WARNING  | ingestion.ocr_service | OCR failed for page 103: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:27 | WARNING  | ingestion.ocr_service | OCR failed for page 104: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:28 | WARNING  | ingestion.ocr_service | OCR failed for page 105: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:29 | WARNING  | ingestion.ocr_service | OCR failed for page 106: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:30 | WARNING  | ingestion.ocr_service | OCR failed for page 107: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:31 | WARNING  | ingestion.ocr_service | OCR failed for page 108: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:32 | WARNING  | ingestion.ocr_service | OCR failed for page 109: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:33 | WARNING  | ingestion.ocr_service | OCR failed for page 110: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:34 | WARNING  | ingestion.ocr_service | OCR failed for page 111: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:35 | WARNING  | ingestion.ocr_service | OCR failed for page 112: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:36 | WARNING  | ingestion.ocr_service | OCR failed for page 113: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:37 | WARNING  | ingestion.ocr_service | OCR failed for page 114: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:38 | WARNING  | ingestion.ocr_service | OCR failed for page 115: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:39 | WARNING  | ingestion.ocr_service | OCR failed for page 116: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:40 | WARNING  | ingestion.ocr_service | OCR failed for page 117: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:41 | WARNING  | ingestion.ocr_service | OCR failed for page 118: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:42 | WARNING  | ingestion.ocr_service | OCR failed for page 119: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:43 | WARNING  | ingestion.ocr_service | OCR failed for page 120: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:44 | WARNING  | ingestion.ocr_service | OCR failed for page 121: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:45 | WARNING  | ingestion.ocr_service | OCR failed for page 122: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:46 | WARNING  | ingestion.ocr_service | OCR failed for page 123: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:47 | WARNING  | ingestion.ocr_service | OCR failed for page 124: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:47 | WARNING  | ingestion.ocr_service | OCR failed for page 125: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:48 | WARNING  | ingestion.ocr_service | OCR failed for page 126: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:49 | WARNING  | ingestion.ocr_service | OCR failed for page 127: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:51 | WARNING  | ingestion.ocr_service | OCR failed for page 128: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:52 | WARNING  | ingestion.ocr_service | OCR failed for page 129: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:53 | WARNING  | ingestion.ocr_service | OCR failed for page 130: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:55 | WARNING  | ingestion.ocr_service | OCR failed for page 131: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:57 | WARNING  | ingestion.ocr_service | OCR failed for page 132: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:58 | WARNING  | ingestion.ocr_service | OCR failed for page 133: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:13:59 | WARNING  | ingestion.ocr_service | OCR failed for page 134: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:00 | WARNING  | ingestion.ocr_service | OCR failed for page 135: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:01 | WARNING  | ingestion.ocr_service | OCR failed for page 136: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:02 | WARNING  | ingestion.ocr_service | OCR failed for page 137: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:03 | WARNING  | ingestion.ocr_service | OCR failed for page 138: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:04 | WARNING  | ingestion.ocr_service | OCR failed for page 139: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:05 | WARNING  | ingestion.ocr_service | OCR failed for page 140: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:06 | WARNING  | ingestion.ocr_service | OCR failed for page 141: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:07 | WARNING  | ingestion.ocr_service | OCR failed for page 142: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:07 | WARNING  | ingestion.ocr_service | OCR failed for page 143: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:08 | WARNING  | ingestion.ocr_service | OCR failed for page 144: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:09 | WARNING  | ingestion.ocr_service | OCR failed for page 145: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:10 | WARNING  | ingestion.ocr_service | OCR failed for page 146: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:11 | WARNING  | ingestion.ocr_service | OCR failed for page 147: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:12 | WARNING  | ingestion.ocr_service | OCR failed for page 148: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:13 | WARNING  | ingestion.ocr_service | OCR failed for page 149: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:14 | WARNING  | ingestion.ocr_service | OCR failed for page 150: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:15 | WARNING  | ingestion.ocr_service | OCR failed for page 151: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:16 | WARNING  | ingestion.ocr_service | OCR failed for page 152: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:17 | WARNING  | ingestion.ocr_service | OCR failed for page 153: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:18 | WARNING  | ingestion.ocr_service | OCR failed for page 154: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:19 | WARNING  | ingestion.ocr_service | OCR failed for page 155: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:20 | WARNING  | ingestion.ocr_service | OCR failed for page 156: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:21 | WARNING  | ingestion.ocr_service | OCR failed for page 157: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:22 | WARNING  | ingestion.ocr_service | OCR failed for page 158: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:23 | WARNING  | ingestion.ocr_service | OCR failed for page 159: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:24 | WARNING  | ingestion.ocr_service | OCR failed for page 160: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:25 | WARNING  | ingestion.ocr_service | OCR failed for page 161: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:26 | WARNING  | ingestion.ocr_service | OCR failed for page 162: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:27 | WARNING  | ingestion.ocr_service | OCR failed for page 163: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:28 | WARNING  | ingestion.ocr_service | OCR failed for page 164: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:29 | WARNING  | ingestion.ocr_service | OCR failed for page 165: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:30 | WARNING  | ingestion.ocr_service | OCR failed for page 166: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:31 | WARNING  | ingestion.ocr_service | OCR failed for page 167: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:32 | WARNING  | ingestion.ocr_service | OCR failed for page 168: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:33 | WARNING  | ingestion.ocr_service | OCR failed for page 169: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-04 15:14:34 | INFO     | ingestion.pdf_loader | Extraction complete | text=32 | tables=22 | images=154
+2026-03-04 15:14:34 | INFO     | rag.rag_pipeline | Text chunks: 116
+2026-03-04 15:14:34 | INFO     | rag.rag_pipeline | Table chunks: 22
+2026-03-04 15:14:34 | INFO     | rag.rag_pipeline | Image/Chart chunks: 154
+2026-03-04 15:14:34 | INFO     | rag.rag_pipeline | Generating embeddings for 292 chunks...
+2026-03-04 15:14:41 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='big_report'.
+2026-03-04 15:37:14 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 15:37:14 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 15:37:14 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 15:37:14 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 15:37:14 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 15:37:20 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 15:37:20 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 15:37:24 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 15:37:24 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 15:37:24 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:37:24 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:37:24 | INFO     | services.query_service | QueryService ready.
+2026-03-04 15:37:38 | INFO     | services.query_service | Starting ingestion: Annual-Report-FY-2023-24.pdf → id='bbig_report'
+2026-03-04 15:37:38 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-2023-24.pdf (id=bbig_report) ===
+2026-03-04 15:37:38 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-2023-24.pdf  (doc_id=bbig_report)
+2026-03-04 15:37:38 | INFO     | ingestion.pdf_loader | Total pages: 170
+2026-03-04 15:37:46 | WARNING  | ingestion.ocr_service | OCR failed for page 32: [WinError 5] Access is denied
+2026-03-04 15:37:47 | WARNING  | ingestion.ocr_service | OCR failed for page 33: [WinError 5] Access is denied
+2026-03-04 15:37:48 | WARNING  | ingestion.ocr_service | OCR failed for page 34: [WinError 5] Access is denied
+2026-03-04 15:37:49 | WARNING  | ingestion.ocr_service | OCR failed for page 35: [WinError 5] Access is denied
+2026-03-04 15:37:50 | WARNING  | ingestion.ocr_service | OCR failed for page 36: [WinError 5] Access is denied
+2026-03-04 15:37:51 | WARNING  | ingestion.ocr_service | OCR failed for page 37: [WinError 5] Access is denied
+2026-03-04 15:37:52 | WARNING  | ingestion.ocr_service | OCR failed for page 38: [WinError 5] Access is denied
+2026-03-04 15:37:52 | WARNING  | ingestion.ocr_service | OCR failed for page 39: [WinError 5] Access is denied
+2026-03-04 15:37:53 | WARNING  | ingestion.ocr_service | OCR failed for page 40: [WinError 5] Access is denied
+2026-03-04 15:37:54 | WARNING  | ingestion.ocr_service | OCR failed for page 41: [WinError 5] Access is denied
+2026-03-04 15:37:55 | WARNING  | ingestion.ocr_service | OCR failed for page 42: [WinError 5] Access is denied
+2026-03-04 15:37:56 | WARNING  | ingestion.ocr_service | OCR failed for page 43: [WinError 5] Access is denied
+2026-03-04 15:37:57 | WARNING  | ingestion.ocr_service | OCR failed for page 44: [WinError 5] Access is denied
+2026-03-04 15:37:58 | WARNING  | ingestion.ocr_service | OCR failed for page 45: [WinError 5] Access is denied
+2026-03-04 15:37:59 | WARNING  | ingestion.ocr_service | OCR failed for page 46: [WinError 5] Access is denied
+2026-03-04 15:42:59 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 15:42:59 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 15:42:59 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 15:43:00 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 15:43:00 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 15:43:05 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 15:43:05 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 15:43:09 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 15:43:09 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 15:43:09 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:43:09 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:43:09 | INFO     | services.query_service | QueryService ready.
+2026-03-04 15:43:19 | INFO     | services.query_service | Starting ingestion: Annual-Report-FY-2023-24.pdf → id='big_report'
+2026-03-04 15:43:19 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-2023-24.pdf (id=big_report) ===
+2026-03-04 15:43:19 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-2023-24.pdf  (doc_id=big_report)
+2026-03-04 15:43:19 | INFO     | ingestion.pdf_loader | Total pages: 170
+2026-03-04 15:43:27 | WARNING  | ingestion.ocr_service | OCR failed for page 32: [WinError 5] Access is denied
+2026-03-04 15:43:28 | WARNING  | ingestion.ocr_service | OCR failed for page 33: [WinError 5] Access is denied
+2026-03-04 15:43:29 | WARNING  | ingestion.ocr_service | OCR failed for page 34: [WinError 5] Access is denied
+2026-03-04 15:43:30 | WARNING  | ingestion.ocr_service | OCR failed for page 35: [WinError 5] Access is denied
+2026-03-04 15:43:31 | WARNING  | ingestion.ocr_service | OCR failed for page 36: [WinError 5] Access is denied
+2026-03-04 15:43:32 | WARNING  | ingestion.ocr_service | OCR failed for page 37: [WinError 5] Access is denied
+2026-03-04 15:43:33 | WARNING  | ingestion.ocr_service | OCR failed for page 38: [WinError 5] Access is denied
+2026-03-04 15:43:34 | WARNING  | ingestion.ocr_service | OCR failed for page 39: [WinError 5] Access is denied
+2026-03-04 15:43:34 | WARNING  | ingestion.ocr_service | OCR failed for page 40: [WinError 5] Access is denied
+2026-03-04 15:43:35 | WARNING  | ingestion.ocr_service | OCR failed for page 41: [WinError 5] Access is denied
+2026-03-04 15:43:36 | WARNING  | ingestion.ocr_service | OCR failed for page 42: [WinError 5] Access is denied
+2026-03-04 15:43:37 | WARNING  | ingestion.ocr_service | OCR failed for page 43: [WinError 5] Access is denied
+2026-03-04 15:43:38 | WARNING  | ingestion.ocr_service | OCR failed for page 44: [WinError 5] Access is denied
+2026-03-04 15:43:39 | WARNING  | ingestion.ocr_service | OCR failed for page 45: [WinError 5] Access is denied
+2026-03-04 15:43:40 | WARNING  | ingestion.ocr_service | OCR failed for page 46: [WinError 5] Access is denied
+2026-03-04 15:43:40 | WARNING  | ingestion.ocr_service | OCR failed for page 47: [WinError 5] Access is denied
+2026-03-04 15:43:41 | WARNING  | ingestion.ocr_service | OCR failed for page 48: [WinError 5] Access is denied
+2026-03-04 15:43:42 | WARNING  | ingestion.ocr_service | OCR failed for page 49: [WinError 5] Access is denied
+2026-03-04 15:43:43 | WARNING  | ingestion.ocr_service | OCR failed for page 50: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\adesh\\AppData\\Local\\Temp\\tess_smqx0vl0_input.PNG'
+2026-03-04 15:43:43 | WARNING  | ingestion.ocr_service | OCR failed for page 51: [WinError 5] Access is denied
+2026-03-04 15:43:44 | WARNING  | ingestion.ocr_service | OCR failed for page 52: [WinError 5] Access is denied
+2026-03-04 15:43:45 | WARNING  | ingestion.ocr_service | OCR failed for page 53: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\adesh\\AppData\\Local\\Temp\\tess_tmvd3ms0_input.PNG'
+2026-03-04 15:43:46 | WARNING  | ingestion.ocr_service | OCR failed for page 54: [WinError 5] Access is denied
+2026-03-04 15:43:47 | WARNING  | ingestion.ocr_service | OCR failed for page 55: [WinError 5] Access is denied
+2026-03-04 15:43:47 | WARNING  | ingestion.ocr_service | OCR failed for page 56: [WinError 5] Access is denied
+2026-03-04 15:43:48 | WARNING  | ingestion.ocr_service | OCR failed for page 57: [WinError 5] Access is denied
+2026-03-04 15:43:49 | WARNING  | ingestion.ocr_service | OCR failed for page 58: [WinError 5] Access is denied
+2026-03-04 15:43:50 | WARNING  | ingestion.ocr_service | OCR failed for page 59: [WinError 5] Access is denied
+2026-03-04 15:43:51 | WARNING  | ingestion.ocr_service | OCR failed for page 60: [WinError 5] Access is denied
+2026-03-04 15:43:51 | WARNING  | ingestion.ocr_service | OCR failed for page 61: [WinError 5] Access is denied
+2026-03-04 15:43:52 | WARNING  | ingestion.ocr_service | OCR failed for page 62: [WinError 5] Access is denied
+2026-03-04 15:53:06 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 15:53:06 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 15:53:06 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 15:53:06 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 15:53:06 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 15:53:12 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 15:53:12 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 15:53:17 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 15:53:17 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 15:53:17 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 15:53:17 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 15:53:17 | INFO     | services.query_service | QueryService ready.
+2026-03-04 15:53:51 | INFO     | services.query_service | Starting ingestion: Annual-Report-FY-2023-24.pdf → id='big_report'
+2026-03-04 15:53:51 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-2023-24.pdf (id=big_report) ===
+2026-03-04 15:53:51 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-2023-24.pdf  (doc_id=big_report)
+2026-03-04 15:53:51 | INFO     | ingestion.pdf_loader | Total pages: 170
+2026-03-04 20:16:40 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 20:16:40 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 20:16:40 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 20:16:40 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 20:16:40 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 20:16:48 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 20:16:48 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 20:16:52 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 20:16:52 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 20:16:52 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 20:16:52 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 20:16:52 | INFO     | services.query_service | QueryService ready.
+2026-03-04 20:18:25 | INFO     | services.query_service | Starting ingestion: Annual-Report-FY-20.pdf → id='20pages'
+2026-03-04 20:18:25 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-20.pdf (id=20pages) ===
+2026-03-04 20:18:25 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-20.pdf  (doc_id=20pages)
+2026-03-04 20:18:25 | INFO     | ingestion.pdf_loader | Total pages: 20
+2026-03-04 20:18:33 | INFO     | ingestion.pdf_loader | Extraction complete | text=20 | tables=13 | images=14
+2026-03-04 20:18:33 | INFO     | rag.rag_pipeline | Text chunks: 64
+2026-03-04 20:18:33 | INFO     | rag.rag_pipeline | Table chunks: 13
+2026-03-04 20:18:33 | INFO     | rag.rag_pipeline | Image/Chart chunks: 14
+2026-03-04 20:18:33 | INFO     | rag.rag_pipeline | Generating embeddings for 91 chunks...
+2026-03-04 20:18:36 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='20pages'.
+2026-03-04 20:55:36 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 20:55:36 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 20:55:36 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 20:55:37 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 20:55:37 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 20:55:49 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 20:55:49 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 20:55:53 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 20:55:53 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 20:55:53 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 20:55:53 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 20:55:53 | INFO     | services.query_service | QueryService ready.
+2026-03-04 20:56:40 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 20:56:40 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 20:56:40 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 20:56:40 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 20:56:40 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 20:56:46 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 20:56:46 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 20:56:51 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 20:56:51 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 20:56:51 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 20:56:51 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 20:56:51 | INFO     | services.query_service | QueryService ready.
+2026-03-04 20:57:01 | INFO     | services.query_service | Starting ingestion: Annual-Report-FY-20.pdf → id='big20'
+2026-03-04 20:57:01 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-20.pdf (id=big20) ===
+2026-03-04 20:57:01 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-20.pdf  (doc_id=big20)
+2026-03-04 20:57:01 | INFO     | ingestion.pdf_loader | Total pages: 20
+2026-03-04 20:57:10 | INFO     | ingestion.pdf_loader | Extraction complete | text=20 | tables=13 | images=14
+2026-03-04 20:57:10 | INFO     | rag.rag_pipeline | Text chunks: 64
+2026-03-04 20:57:10 | INFO     | rag.rag_pipeline | Table chunks: 13
+2026-03-04 20:57:10 | INFO     | rag.rag_pipeline | Image/Chart chunks: 14
+2026-03-04 20:57:10 | INFO     | rag.rag_pipeline | Generating embeddings for 91 chunks...
+2026-03-04 20:57:13 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='big20'.
+2026-03-04 20:59:43 | INFO     | __main__ | Starting Multi-Modal RAG System
+2026-03-04 20:59:43 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 20:59:43 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 20:59:44 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (10 existing records)
+2026-03-04 20:59:44 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 20:59:50 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 20:59:50 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 20:59:54 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 20:59:54 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 20:59:54 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 20:59:54 | INFO     | retrieval.hybrid_retriever | BM25 index built with 10 documents.
+2026-03-04 20:59:54 | INFO     | services.query_service | QueryService ready.
+2026-03-04 21:00:03 | INFO     | services.query_service | Starting ingestion: Annual-Report-FY-20.pdf → id='big20'
+2026-03-04 21:00:03 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-20.pdf (id=big20) ===
+2026-03-04 21:00:03 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-20.pdf  (doc_id=big20)
+2026-03-04 21:00:03 | INFO     | ingestion.pdf_loader | Total pages: 20
+2026-03-04 21:00:11 | INFO     | ingestion.pdf_loader | Extraction complete | text=20 | tables=13 | images=14
+2026-03-04 21:00:11 | INFO     | rag.rag_pipeline | Text chunks: 64
+2026-03-04 21:00:11 | INFO     | rag.rag_pipeline | Table chunks: 13
+2026-03-04 21:00:11 | INFO     | rag.rag_pipeline | Image/Chart chunks: 14
+2026-03-04 21:00:11 | INFO     | rag.rag_pipeline | Generating embeddings for 91 chunks...
+2026-03-04 21:00:14 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='big20'.
+2026-03-04 21:00:14 | INFO     | vectorstore.chroma_store | Inserted/updated 91 chunks in ChromaDB.
+2026-03-04 21:00:14 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 21:00:14 | INFO     | retrieval.hybrid_retriever | BM25 index built with 101 documents.
+2026-03-04 21:00:14 | INFO     | rag.rag_pipeline | === INGESTION COMPLETE: {'total': 91, 'text': 64, 'table': 13, 'image': 14, 'document_id': 'big20'} ===
+2026-03-04 21:01:38 | INFO     | services.query_service | Processing question: 'explain what is  CHANGE IN THE NATURE OF BUSINESS ?'
+2026-03-04 21:01:38 | INFO     | rag.rag_pipeline | === QUERY: 'explain what is  CHANGE IN THE NATURE OF BUSINESS ?' ===
+2026-03-04 21:01:38 | INFO     | retrieval.hybrid_retriever | Hybrid retrieval for query: 'explain what is  CHANGE IN THE NATURE OF BUSINESS ?'
+2026-03-04 21:01:39 | INFO     | retrieval.hybrid_retriever | Retrieved 10 vector + 10 keyword → 16 fused results
+2026-03-04 21:01:39 | INFO     | retrieval.reranker | Reranking complete: 16 → top 5 selected. Top score: 5.8694
+2026-03-04 21:01:41 | INFO     | rag.rag_pipeline | Query answered in 2.34s | Answer length: 134 chars
+2026-03-04 21:01:41 | INFO     | rag.rag_pipeline | METRICS: {'query': 'explain what is  CHANGE IN THE NATURE OF BUSINESS ?', 'retrieval_count': 16, 'rerank_count': 5, 'latency_seconds': 2.343, 'answer_generated': True, 'cited_pages': [14, 14, 11, 13, 13]}
+2026-03-04 21:09:51 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 21:09:51 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 21:09:52 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (101 existing records)
+2026-03-04 21:09:52 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 21:09:57 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 21:09:57 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 21:10:01 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 21:10:01 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 21:10:01 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 21:10:01 | INFO     | retrieval.hybrid_retriever | BM25 index built with 101 documents.
+2026-03-04 21:10:01 | INFO     | services.query_service | QueryService ready.
+2026-03-04 21:10:43 | INFO     | services.query_service | Starting ingestion: tmplemt2bb9.pdf → id='Annual-Report-FY-20'
+2026-03-04 21:10:43 | INFO     | rag.rag_pipeline | === INGESTION START: tmplemt2bb9.pdf (id=Annual-Report-FY-20) ===
+2026-03-04 21:10:43 | INFO     | ingestion.pdf_loader | Loading PDF: tmplemt2bb9.pdf  (doc_id=Annual-Report-FY-20)
+2026-03-04 21:10:43 | INFO     | ingestion.pdf_loader | Total pages: 20
+2026-03-04 21:10:52 | INFO     | ingestion.pdf_loader | Extraction complete | text=20 | tables=13 | images=14
+2026-03-04 21:10:52 | INFO     | rag.rag_pipeline | Text chunks: 64
+2026-03-04 21:10:52 | INFO     | rag.rag_pipeline | Table chunks: 13
+2026-03-04 21:10:52 | INFO     | rag.rag_pipeline | Image/Chart chunks: 14
+2026-03-04 21:10:52 | INFO     | rag.rag_pipeline | Generating embeddings for 91 chunks...
+2026-03-04 21:10:57 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='Annual-Report-FY-20'.
+2026-03-04 21:10:58 | INFO     | vectorstore.chroma_store | Inserted/updated 91 chunks in ChromaDB.
+2026-03-04 21:10:58 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 21:10:58 | INFO     | retrieval.hybrid_retriever | BM25 index built with 192 documents.
+2026-03-04 21:10:58 | INFO     | rag.rag_pipeline | === INGESTION COMPLETE: {'total': 91, 'text': 64, 'table': 13, 'image': 14, 'document_id': 'Annual-Report-FY-20'} ===
+2026-03-04 21:14:01 | INFO     | services.query_service | Initializing QueryService...
+2026-03-04 21:14:01 | INFO     | vectorstore.chroma_store | Connecting to ChromaDB at: C:\Users\adesh\OneDrive\Desktop\ai_agents\multimodal_rag_complete\multimodal_rag\data\chroma_db
+2026-03-04 21:14:01 | INFO     | vectorstore.chroma_store | ChromaDB collection 'multimodal_rag' ready (192 existing records)
+2026-03-04 21:14:01 | INFO     | embeddings.embedding_model | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-03-04 21:14:06 | INFO     | embeddings.embedding_model | Embedding model loaded successfully.
+2026-03-04 21:14:06 | INFO     | retrieval.reranker | Loading cross-encoder reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+2026-03-04 21:14:10 | INFO     | retrieval.reranker | Reranker model loaded successfully.
+2026-03-04 21:14:10 | INFO     | services.llm_service | LLM provider configured: groq
+2026-03-04 21:14:10 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 21:14:10 | INFO     | retrieval.hybrid_retriever | BM25 index built with 192 documents.
+2026-03-04 21:14:10 | INFO     | services.query_service | QueryService ready.
+2026-03-04 21:14:41 | INFO     | rag.rag_pipeline | === INGESTION START: Annual-Report-FY-20.pdf (id=Annual-Report-FY-20) ===
+2026-03-04 21:14:41 | INFO     | ingestion.pdf_loader | Loading PDF: Annual-Report-FY-20.pdf  (doc_id=Annual-Report-FY-20)
+2026-03-04 21:14:41 | INFO     | ingestion.pdf_loader | Total pages: 20
+2026-03-04 21:14:47 | INFO     | ingestion.pdf_loader | Extraction complete | text=20 | tables=13 | images=14
+2026-03-04 21:14:47 | INFO     | rag.rag_pipeline | Text chunks: 64
+2026-03-04 21:14:47 | INFO     | rag.rag_pipeline | Table chunks: 13
+2026-03-04 21:14:47 | INFO     | rag.rag_pipeline | Image/Chart chunks: 14
+2026-03-04 21:14:47 | INFO     | rag.rag_pipeline | Generating embeddings for 91 chunks...
+2026-03-04 21:14:52 | INFO     | vectorstore.chroma_store | Deleted all chunks for document_id='Annual-Report-FY-20'.
+2026-03-04 21:14:52 | INFO     | vectorstore.chroma_store | Inserted/updated 91 chunks in ChromaDB.
+2026-03-04 21:14:52 | INFO     | retrieval.hybrid_retriever | Building BM25 index from ChromaDB...
+2026-03-04 21:14:52 | INFO     | retrieval.hybrid_retriever | BM25 index built with 192 documents.
+2026-03-04 21:14:52 | INFO     | rag.rag_pipeline | === INGESTION COMPLETE: {'total': 91, 'text': 64, 'table': 13, 'image': 14, 'document_id': 'Annual-Report-FY-20'} ===
+2026-03-04 21:15:33 | INFO     | rag.rag_pipeline | === QUERY: 'what is CHANGE IN THE NATURE OF BUSINESS happens explain fully .' ===
+2026-03-04 21:15:33 | INFO     | retrieval.hybrid_retriever | Hybrid retrieval for query: 'what is CHANGE IN THE NATURE OF BUSINESS happens explain fully .'
+2026-03-04 21:15:33 | INFO     | retrieval.hybrid_retriever | Retrieved 10 vector + 10 keyword → 18 fused results
+2026-03-04 21:15:33 | INFO     | retrieval.reranker | Reranking complete: 18 → top 5 selected. Top score: 3.2494
+2026-03-04 21:15:34 | INFO     | rag.rag_pipeline | Query answered in 1.83s | Answer length: 135 chars
+2026-03-04 21:15:34 | INFO     | rag.rag_pipeline | METRICS: {'query': 'what is CHANGE IN THE NATURE OF BUSINESS happens explain fully .', 'retrieval_count': 18, 'rerank_count': 5, 'latency_seconds': 1.828, 'answer_generated': True, 'cited_pages': [14, 14, 14, 14, 11]}
